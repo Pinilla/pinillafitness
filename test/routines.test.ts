@@ -31,10 +31,11 @@ test("the lower body routine finishes both sets of a stretch before moving to th
     buildSteps("lower", {}).map((s) => s.id),
     [
       ...Array(2).fill("butterfly"),
+      ...Array(2).fill("seated-hamstring"),
       ...Array(2).fill("straddle"),
       ...Array(4).fill("pigeon"),
       ...Array(4).fill("lunge"),
-      ...Array(4).fill("splits"),
+      ...Array(2).fill("splits"),
     ],
   );
 });
@@ -50,5 +51,5 @@ test("a saved time replaces the default hold for both sets of that stretch only"
 
 test("a routine's length counts every hold, get-ready and rest", () => {
   assert.equal(routineSeconds("upper", {}), 5 * (10 + 30) + 10 * 60);
-  assert.equal(routineSeconds("lower", {}), 5 * (10 + 30) + 6 * 5 + 16 * 60);
+  assert.equal(routineSeconds("lower", {}), 6 * (10 + 30) + 4 * 5 + 16 * 60);
 });

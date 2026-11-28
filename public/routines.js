@@ -21,6 +21,16 @@ export const ROUTINES = {
         ],
       },
       {
+        id: "seated-hamstring",
+        name: "Seated hamstring stretch",
+        sides: false,
+        cues: [
+          "Sit tall with both legs straight out in front of you, toes pointing up.",
+          "Hinge forward from the hips and reach toward your feet.",
+          "Keep your back long and stop where the backs of your legs stretch.",
+        ],
+      },
+      {
         id: "straddle",
         name: "Straddle",
         sides: false,
@@ -52,12 +62,12 @@ export const ROUTINES = {
       },
       {
         id: "splits",
-        name: "Splits training",
-        sides: true,
+        name: "Side splits",
+        sides: false,
         cues: [
-          "Start in a kneeling lunge with your hands on blocks or the floor.",
-          "Slide the front heel forward and the back knee back.",
-          "Keep your hips square and stop at a strong stretch that doesn't hurt.",
+          "Stand with your feet wide, toes forward, and your hands on blocks or the floor.",
+          "Slide both feet out to the sides, keeping your knees pointing up.",
+          "Keep your hips in line with your feet and stop at a strong stretch that doesn't hurt.",
         ],
       },
     ],
