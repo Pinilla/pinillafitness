@@ -41,15 +41,34 @@ test("the lower body routine finishes both sets of a stretch before moving to th
 });
 
 test("a saved time replaces the default hold for both sets of that stretch only", () => {
-  const steps = buildSteps("upper", { "wall-angels": 45 });
+  const steps = buildSteps("upper", { "wall-lean": 45 });
   assert.deepEqual(
-    steps.filter((s) => s.id === "wall-angels").map((s) => s.hold),
+    steps.filter((s) => s.id === "wall-lean").map((s) => s.hold),
     [45, 45],
   );
-  assert.equal(steps.find((s) => s.id === "chin-tucks").hold, 60);
+  assert.equal(steps.find((s) => s.id === "supine-chin-tuck").hold, 60);
 });
 
 test("a routine's length counts every hold, get-ready and rest", () => {
-  assert.equal(routineSeconds("upper", {}), 5 * (10 + 30) + 10 * 60);
+  assert.equal(routineSeconds("upper", {}), 10 + 5 + 10 + 3 * (10 + 30) + 8 * 60 + 180);
   assert.equal(routineSeconds("lower", {}), 6 * (10 + 30) + 4 * 5 + 16 * 60);
+});
+
+test("a one-set stretch runs once, with its own default hold", () => {
+  const mob = buildSteps("upper", {}).filter((step) => step.id === "thoracic-mob");
+  assert.deepEqual(
+    mob.map((s) => [s.set, s.sets, s.rest, s.getReady, s.hold]),
+    [[1, 1, false, 10, 180]],
+  );
+});
+
+test("a one-set stretch with sides does each side once", () => {
+  const release = buildSteps("upper", {}).filter((step) => step.id === "neck-release");
+  assert.deepEqual(
+    release.map((s) => [s.set, s.side, s.getReady]),
+    [
+      [1, "Left side", 10],
+      [1, "Right side", 5],
+    ],
+  );
 });

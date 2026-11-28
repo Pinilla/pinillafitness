@@ -1,6 +1,6 @@
 import { request } from "./api.js";
 import { byId, element } from "./dom.js";
-import { DEFAULT_SECONDS, HOLD_LIMITS, ROUTINES } from "./routines.js";
+import { defaultHold, HOLD_LIMITS, ROUTINES } from "./routines.js";
 import { showToast } from "./toast.js";
 
 export function createTimesPage({ getTimes, onSaved, onError }) {
@@ -33,7 +33,7 @@ function routineFields(routine, times) {
 function timeField(stretch, times) {
   return element("label", { className: "time-field" }, [
     element("span", { textContent: stretch.name }),
-    secondsInput(stretch.id, times[stretch.id] ?? DEFAULT_SECONDS),
+    secondsInput(stretch.id, times[stretch.id] ?? defaultHold(stretch)),
     element("span", { className: "muted", textContent: stretch.sides ? "sec each side" : "sec" }),
   ]);
 }

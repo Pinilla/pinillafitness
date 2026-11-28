@@ -1,4 +1,4 @@
-export const DEFAULT_SECONDS = 60;
+const DEFAULT_SECONDS = 60;
 export const HOLD_LIMITS = { min: 5, max: 600, step: 5 };
 const FIRST_GET_READY_SECONDS = 10;
 const SWITCH_SIDES_SECONDS = 5;
@@ -76,53 +76,56 @@ export const ROUTINES = {
     name: "Upper body",
     stretches: [
       {
-        id: "chin-tucks",
-        name: "Chin tucks",
-        sides: false,
+        id: "neck-release",
+        name: "Neck and upper trap release",
+        sides: true,
+        sets: 1,
         cues: [
-          "Sit or stand tall with your eyes level.",
-          "Glide your chin straight back, making a double chin.",
-          "Hold for 3 seconds, release, and repeat slowly until the timer ends.",
+          "Turn your chin toward the opposite shoulder, press your fingers into the side of your neck below the ear, and slowly lift your chin up and away as you slide your fingers down to your collarbone. Do 3 to 5 passes.",
+          "Then drop that shoulder, tip your other ear toward your other shoulder, and dig your fingers into the top of the shoulder as you slide them along it. Do 5 or more passes.",
+          "Keep your shoulders square and only move your head.",
         ],
       },
       {
-        id: "doorway",
-        name: "Doorway chest stretch",
+        id: "supine-chin-tuck",
+        name: "Lying chin tuck",
         sides: false,
         cues: [
-          "Put your forearms on a door frame with your elbows at shoulder height.",
-          "Step one foot through the doorway.",
-          "Lean forward until your chest stretches. Keep your ribs down.",
+          "Lie on your back with your shoulder blades drawn together a little.",
+          "Nod your chin toward your belly button and lift the back of your head a millimeter off the floor, making a double chin. Think long, as if a string pulls your head away from your feet.",
+          "Hold 10 seconds with your mouth closed and tongue behind your front teeth, relax, and repeat until the timer ends.",
         ],
       },
       {
-        id: "pull-aparts",
-        name: "Band pull-aparts",
+        id: "thoracic-mob",
+        name: "Thoracic mobilization",
         sides: false,
+        sets: 1,
+        seconds: 180,
         cues: [
-          "Hold a band in front of you at shoulder height with straight arms.",
-          "Pull it apart by squeezing your shoulder blades together.",
-          "Return slowly, with your shoulders down away from your ears. Repeat until the timer ends.",
+          "Lie back over a foam roller at the bottom of your shoulder blades, hands at your temples.",
+          "Extend back over the roller 3 times, side bend elbow toward hip 3 times, then bring your elbows in and rotate 3 times.",
+          "Move the roller an inch higher and repeat, for 4 spots up your upper back. Keep your mouth closed and tongue up.",
         ],
       },
       {
-        id: "face-pulls",
-        name: "Band face pulls",
+        id: "wall-lean",
+        name: "Wall lean",
         sides: false,
         cues: [
-          "Anchor a band at head height and hold one end in each hand.",
-          "Pull toward your face with your elbows high and wide.",
-          "Finish with your hands beside your ears, return slowly, and repeat until the timer ends.",
+          "Stand with your heels 6 inches from a wall, and your butt, shoulders and head against it, chin tucked.",
+          "Keep the chin tucked, look up, and bring your hips away from the wall, leaning back on your head and shoulders. Grow tall and keep your neck and traps relaxed.",
+          "Hold 10 seconds breathing normally, bring your hips back, and repeat until the timer ends. Step farther from the wall to make it harder.",
         ],
       },
       {
-        id: "wall-angels",
-        name: "Wall angels",
+        id: "slumpy-serratus",
+        name: "Slumpy serratus activator",
         sides: false,
         cues: [
-          "Stand with your head, upper back and hips against a wall.",
-          "Raise your arms into a goalpost shape with the backs of your hands on the wall.",
-          "Slide your arms up and down slowly while keeping them on the wall.",
+          "Start slumped, with your shoulders rounded and head forward.",
+          "Straighten up tall with your chin tucked, turn your arms inward, and lift your straight arms back behind you while pinching your shoulder blades together and onto your ribs.",
+          "Hold 10 seconds, keep that tension as your arms return to your sides, relax while staying tall, and repeat until the timer ends.",
         ],
       },
     ],
@@ -148,6 +151,10 @@ export function isAllowedHold(seconds) {
   );
 }
 
+export function defaultHold(stretch) {
+  return stretch.seconds ?? DEFAULT_SECONDS;
+}
+
 export function stretchIds() {
   return Object.values(ROUTINES).flatMap((routine) =>
     routine.stretches.map((stretch) => stretch.id),
@@ -155,11 +162,15 @@ export function stretchIds() {
 }
 
 function stepsFor(stretch, hold) {
-  return setNumbers().flatMap((set) => setSteps(stretch, set, hold));
+  return setNumbers(stretch).flatMap((set) => setSteps(stretch, set, hold));
 }
 
-function setNumbers() {
-  return Array.from({ length: SETS }, (_, index) => index + 1);
+function setNumbers(stretch) {
+  return Array.from({ length: setCount(stretch) }, (_, index) => index + 1);
+}
+
+function setCount(stretch) {
+  return stretch.sets ?? SETS;
 }
 
 function setSteps(stretch, set, hold) {
@@ -170,7 +181,7 @@ function setSteps(stretch, set, hold) {
     cues: stretch.cues,
     side,
     set,
-    sets: SETS,
+    sets: setCount(stretch),
     rest: set > 1 && sideIndex === 0,
     getReady: getReadySeconds(set, sideIndex),
     hold,
@@ -185,5 +196,5 @@ function getReadySeconds(set, sideIndex) {
 }
 
 function holdSeconds(stretch, times) {
-  return times?.[stretch.id] ?? DEFAULT_SECONDS;
+  return times?.[stretch.id] ?? defaultHold(stretch);
 }
