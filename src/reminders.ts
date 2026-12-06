@@ -2,8 +2,10 @@ import { join } from "node:path";
 import { openJsonFile, type JsonFile } from "./json-file.ts";
 import { loadPusher, type Pusher } from "./push.ts";
 
+export type ReminderTime = { hour: number; minute: number };
+
 export type Reminders = {
-  info(): { publicKey: string; hour: number };
+  info(): { publicKey: string; times: ReminderTime[] };
   subscribe(username: string, body: unknown): Promise<{ subscribed: boolean } | { error: string }>;
   unsubscribe(
     username: string,
@@ -20,9 +22,12 @@ type ReminderOptions = {
   post?: typeof fetch;
 };
 type Subscription = { username: string; endpoint: string; timeZone?: string };
-type LocalClock = { date: string; hour: number };
+type LocalClock = { date: string; minuteOfDay: number };
 
-const REMINDER_HOUR = 22;
+const REMINDER_TIMES: ReminderTime[] = [
+  { hour: 12, minute: 0 },
+  { hour: 21, minute: 30 },
+];
 const MAX_ENDPOINT_LENGTH = 2000;
 
 export async function openReminders(options: ReminderOptions): Promise<Reminders> {
@@ -43,7 +48,7 @@ export async function openReminders(options: ReminderOptions): Promise<Reminders
 
   return {
     info() {
-      return { publicKey: pusher.publicKey, hour: REMINDER_HOUR };
+      return { publicKey: pusher.publicKey, times: REMINDER_TIMES };
     },
     async subscribe(username, body) {
       const endpoint = readEndpoint(body);
@@ -79,22 +84,27 @@ export async function openReminders(options: ReminderOptions): Promise<Reminders
   };
 
   async function remindIfDue(subscription: Subscription, clock: LocalClock) {
-    if (clock.hour < REMINDER_HOUR || reminded.get()[subscription.endpoint] === clock.date) {
+    const time = latestPassedTime(clock);
+    if (!time) {
+      return;
+    }
+    const reminder = `${clock.date} ${timeLabel(time)}`;
+    if (reminded.get()[subscription.endpoint] === reminder) {
       return;
     }
     if (await options.isCheckedIn(subscription.username, clock.date)) {
       return;
     }
-    await markReminded(subscription.endpoint, clock.date);
+    await markReminded(subscription.endpoint, reminder);
     if (await sender.pushOne(subscription)) {
-      console.log(`${subscription.username} has no check-in for ${clock.date}. Reminded a phone.`);
+      console.log(`${subscription.username} has no check-in by ${reminder}. Reminded a phone.`);
     }
   }
 
-  async function markReminded(endpoint: string, date: string) {
+  async function markReminded(endpoint: string, reminder: string) {
     const current = new Set(subscriptions.get().map((subscription) => subscription.endpoint));
     const kept = Object.entries(reminded.get()).filter(([key]) => current.has(key));
-    await reminded.set({ ...Object.fromEntries(kept), [endpoint]: date });
+    await reminded.set({ ...Object.fromEntries(kept), [endpoint]: reminder });
   }
 }
 
@@ -103,6 +113,9 @@ function createSender(pusher: Pusher, subscriptions: JsonFile<Subscription[]>) {
     const result = await pusher.push(subscription);
     if (result === "gone") {
       await subscriptions.set(withoutEndpoint(subscriptions.get(), subscription.endpoint));
+      console.log(
+        `Dropped a phone of ${subscription.username}: the push service no longer knows it.`,
+      );
     }
     if (result === "failed") {
       console.error(`Push to ${new URL(subscription.endpoint).host} failed.`);
@@ -157,6 +170,18 @@ function isKnownTimeZone(timeZone: string) {
   }
 }
 
+function latestPassedTime(clock: LocalClock) {
+  return REMINDER_TIMES.findLast((time) => minuteOfDay(time) <= clock.minuteOfDay);
+}
+
+function minuteOfDay(time: ReminderTime) {
+  return time.hour * 60 + time.minute;
+}
+
+function timeLabel(time: ReminderTime) {
+  return `${String(time.hour).padStart(2, "0")}:${String(time.minute).padStart(2, "0")}`;
+}
+
 function localClock(now: Date, timeZone: string | undefined): LocalClock {
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone,
@@ -164,9 +189,13 @@ function localClock(now: Date, timeZone: string | undefined): LocalClock {
     month: "2-digit",
     day: "2-digit",
     hour: "2-digit",
+    minute: "2-digit",
     hourCycle: "h23",
   }).formatToParts(now);
   const part = (type: Intl.DateTimeFormatPartTypes) =>
     parts.find((candidate) => candidate.type === type)?.value ?? "";
-  return { date: `${part("year")}-${part("month")}-${part("day")}`, hour: Number(part("hour")) };
+  return {
+    date: `${part("year")}-${part("month")}-${part("day")}`,
+    minuteOfDay: minuteOfDay({ hour: Number(part("hour")), minute: Number(part("minute")) }),
+  };
 }

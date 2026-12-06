@@ -1,6 +1,6 @@
 # pinillafitness
 
-A daily check-in at fitness.pinillaweb.org. Each day, tap Lift to log a workout, or Stretch to run a timed stretch routine. A calendar shows every check-in, and if a day has none by 10 PM, the phone gets a push notification.
+A daily check-in at fitness.pinillaweb.org. Each day, tap Lift to log a workout, or Stretch to run a timed stretch routine. A calendar shows every check-in, and if a day has none by noon, the phone gets a push notification, and another at 9:30 PM.
 
 ## Accounts
 
@@ -32,7 +32,7 @@ The timer counts from timestamps, so it stays right if the phone stalls the page
 
 ## Reminder
 
-Each phone turns reminders on from the home page, which subscribes it to web push. A phone's reminders belong to whoever is logged in on it. Each phone also sends its time zone, so the reminder comes at 10 PM where the phone is. A phone that hasn't sent one follows the server's clock. The server checks every minute. Once it's past 10 PM on a phone, and its person has no check-in for that day, the phone gets one reminder. The push carries no data, and the service worker shows a fixed notification. Subscriptions the push service reports gone are dropped.
+Each phone turns reminders on from the home page, which subscribes it to web push. A phone's reminders belong to whoever is logged in on it. Each phone also sends its time zone, so the reminders come at noon and 9:30 PM where the phone is. A phone that hasn't sent one follows the server's clock. The server checks every minute. Once a reminder time has passed on a phone, and its person has no check-in for that day, the phone gets one reminder for that time. A lift and a stretch both count as a check-in. If the server was down at noon and comes back after 9:30 PM, the phone gets one reminder, not two. The push carries no data, and the service worker shows a fixed notification. The server drops subscriptions the push service reports gone and logs each one. When Chrome replaces a phone's subscription, the service worker sends the new one to the server.
 
 ## Running
 
