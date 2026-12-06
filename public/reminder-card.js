@@ -67,7 +67,7 @@ export function createReminderCard({ onError }) {
   }
 
   function show(mode) {
-    byId("reminder-status").textContent = statusText(mode, info?.hour);
+    byId("reminder-status").textContent = statusText(mode, info?.times);
     byId("reminder-on").hidden = mode !== "off";
     byId("reminder-test").hidden = mode !== "on";
     byId("reminder-off").hidden = mode !== "on";
@@ -91,11 +91,11 @@ function saveSubscription(subscription) {
   });
 }
 
-function statusText(mode, hour) {
-  const time = hour === undefined ? "" : hourLabel(hour);
+function statusText(mode, times) {
+  const when = times === undefined ? "" : timesLabel(times);
   const texts = {
-    on: `On. If you haven't checked in by ${time}, this phone gets a notification.`,
-    off: `Get a notification at ${time} on days you haven't checked in.`,
+    on: `On. This phone gets a notification at ${when} on days you haven't checked in.`,
+    off: `Get a notification at ${when} on days you haven't checked in.`,
     blocked:
       "Notifications are blocked for this site. Allow them in the browser's site settings, then reload.",
     unsupported: "This browser can't show notifications. Open the site in Chrome.",
@@ -103,8 +103,15 @@ function statusText(mode, hour) {
   return texts[mode];
 }
 
-function hourLabel(hour) {
-  return new Date(2000, 0, 1, hour).toLocaleTimeString(undefined, { hour: "numeric" });
+function timesLabel(times) {
+  return times.map(timeLabel).join(" and ");
+}
+
+function timeLabel({ hour, minute }) {
+  return new Date(2000, 0, 1, hour, minute).toLocaleTimeString(undefined, {
+    hour: "numeric",
+    minute: "2-digit",
+  });
 }
 
 function sameKey(buffer, base64) {

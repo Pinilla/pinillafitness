@@ -13,6 +13,32 @@ self.addEventListener("push", (event) => {
   );
 });
 
+self.addEventListener("pushsubscriptionchange", (event) => {
+  event.waitUntil(resubscribe(event));
+});
+
+async function resubscribe(event) {
+  const subscription = event.newSubscription ?? (await renewedSubscription(event.oldSubscription));
+  if (!subscription) {
+    return;
+  }
+  await fetch("/api/reminders/subscribe", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      endpoint: subscription.endpoint,
+      timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    }),
+  });
+}
+
+function renewedSubscription(oldSubscription) {
+  if (!oldSubscription) {
+    return null;
+  }
+  return self.registration.pushManager.subscribe(oldSubscription.options);
+}
+
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   event.waitUntil(openApp());

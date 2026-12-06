@@ -1,7 +1,7 @@
 {
   "name": "pinillafitness",
   "version": "0.1.0",
-  "description": "A daily lift-or-stretch check-in with guided stretch timers, a calendar, and a 10 PM reminder.",
+  "description": "A daily lift-or-stretch check-in with guided stretch timers, a calendar, and reminders at noon and 9:30 PM.",
   "license": "MIT",
   "private": true,
   "type": "module",
