@@ -1,0 +1,64 @@
+{
+  "supine-chin-tuck": {
+    "video": "24WbBa1qzMw",
+    "channel": "E3 Rehab Exercise Library",
+    "title": "Supine Chin Tuck Isometric with Head Lift",
+    "start": 7,
+    "end": 12.5
+  },
+  "wall-pec": {
+    "video": "Rr5quQvenc8",
+    "channel": "Triangle CrossFit",
+    "title": "Pec Stretch on Wall Demo",
+    "start": 1.5,
+    "end": 6,
+    "crop": [0.3, 0.08, 0.4, 0.86]
+  },
+  "wall-slide": {
+    "video": "VJa1i7ROI44",
+    "channel": "Beth Ansley",
+    "title": "Serratus Wall Slides with Lift-off Progression",
+    "start": 39,
+    "end": 47,
+    "crop": [0.22, 0, 0.56, 1]
+  },
+  "seated-hamstring": {
+    "video": "HFPbNaMzW3M",
+    "channel": "www.sportsinjuryclinic.net",
+    "title": "Stretching exercises - Seated hamstring stretch",
+    "start": 8,
+    "end": 12
+  },
+  "straddle": {
+    "video": "uKg1rqo9YrE",
+    "channel": "The Active Life",
+    "title": "Seated Straddle Stretch",
+    "start": 2,
+    "end": 9,
+    "crop": [0.5, 0.39, 0.42, 0.58]
+  },
+  "pigeon": {
+    "video": "1o7awuDGzag",
+    "channel": "Atomic Athlete",
+    "title": "PIGEON STRETCH",
+    "start": 1,
+    "end": 8,
+    "crop": [0.26, 0.33, 0.62, 0.66]
+  },
+  "lunge": {
+    "video": "bnVfloe6yTo",
+    "channel": "Pursuit Fitness",
+    "title": "Half Kneeling Hip Flexor Stretch",
+    "start": 22,
+    "end": 30,
+    "crop": [0.19, 0.1, 0.52, 0.87]
+  },
+  "splits": {
+    "video": "-Zlthf2xw7U",
+    "channel": "Yoga Pilates Balance",
+    "title": "Samakonasana aka Straddle Splits",
+    "start": 0,
+    "end": 6,
+    "crop": [0, 0.3, 1, 0.42]
+  }
+}

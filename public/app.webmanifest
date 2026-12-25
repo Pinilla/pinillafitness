@@ -1,0 +1,19 @@
+{
+  "name": "Fitness",
+  "short_name": "Fitness",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f6f3",
+  "theme_color": "#2f6f5e",
+  "icons": [
+    { "src": "stretch-icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "stretch-icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "stretch-icon-512.png", "sizes": "512x512", "type": "image/png" },
+    {
+      "src": "stretch-icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
