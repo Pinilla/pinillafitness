@@ -6,13 +6,13 @@
     "start": 7,
     "end": 12.5
   },
-  "wall-pec": {
-    "video": "Rr5quQvenc8",
-    "channel": "Triangle CrossFit",
-    "title": "Pec Stretch on Wall Demo",
-    "start": 1.5,
+  "prone-cobra": {
+    "video": "keErJXdp2lE",
+    "channel": "National Academy of Sports Medicine (NASM)",
+    "title": "How to do a Floor Prone Cobra",
+    "start": 1,
     "end": 6,
-    "crop": [0.3, 0.08, 0.4, 0.86]
+    "crop": [0.27, 0.5, 0.52, 0.46]
   },
   "wall-slide": {
     "video": "VJa1i7ROI44",

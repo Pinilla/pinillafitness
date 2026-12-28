@@ -26,12 +26,12 @@ test("one-sided stretches do both sides in each set, with a shorter get-ready fo
   );
 });
 
-test("the full body routine runs the chin tuck, the pec stretch, the serratus wall slide, then the lower body stretches", () => {
+test("the full body routine runs the chin tuck, the prone cobra, the serratus wall slide, then the lower body stretches", () => {
   assert.deepEqual(
     buildSteps("full", {}).map((s) => s.id),
     [
       ...Array(2).fill("supine-chin-tuck"),
-      ...Array(4).fill("wall-pec"),
+      ...Array(2).fill("prone-cobra"),
       ...Array(2).fill("wall-slide"),
       ...Array(2).fill("seated-hamstring"),
       ...Array(2).fill("straddle"),
@@ -57,7 +57,7 @@ test("a saved time replaces the default hold for both sets of that stretch only"
 });
 
 test("a routine's length counts every hold, get-ready and rest", () => {
-  const bothSidesTogether = 5 * (10 + 30 + 2 * 60);
-  const oneSideAtATime = 3 * (10 + 5 + 30 + 5 + 4 * 60);
+  const bothSidesTogether = 6 * (10 + 30 + 2 * 60);
+  const oneSideAtATime = 2 * (10 + 5 + 30 + 5 + 4 * 60);
   assert.equal(routineSeconds("full", {}), bothSidesTogether + oneSideAtATime);
 });

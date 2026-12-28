@@ -22,14 +22,17 @@ export const ROUTINES = {
         ],
       },
       {
-        id: "wall-pec",
-        name: "Wall chest stretch",
-        sides: true,
-        muscles: ["chest (pec major and minor)"],
+        id: "prone-cobra",
+        name: "Prone cobra",
+        sides: false,
+        muscles: [
+          "between the shoulder blades (mid and lower trapezius, rhomboids)",
+          "upper back (spinal erectors)",
+        ],
         cues: [
-          "Stand beside a wall with one elbow bent, and rest that elbow, forearm and palm on the wall with the elbow at about shoulder height.",
-          "Turn your chest slowly away from the wall, moving your feet with you, and keep your forearm where it is.",
-          "Stop at a gentle stretch across your chest. If you feel it in your shoulder or your fingers tingle, turn back a little and slide your elbow an inch up or down. Stop if it still hurts.",
+          "Lie face down with your legs straight, your arms by your sides a little away from your body, and your forehead just off the floor.",
+          "Draw your shoulder blades back and down, lift your chest an inch or two, and raise your arms with your thumbs turned up. Keep your feet down, your neck long and your eyes on the floor.",
+          "Hold 10 seconds, lower, and repeat until the timer ends. Feel it between your shoulder blades. Lift less if your lower back pinches, and stop if your shoulder hurts.",
         ],
       },
       {
