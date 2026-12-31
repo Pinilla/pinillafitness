@@ -1,6 +1,5 @@
 import { minutesAndSeconds } from "./dates.js";
 import { byId } from "./dom.js";
-import { REST_SECONDS } from "./lifts.js";
 import { createScreenLock } from "./screen-lock.js";
 import { playCue } from "./sound.js";
 
@@ -15,9 +14,9 @@ export function createRestTimer() {
   let secondsLeft = null;
   let timer = null;
 
-  function start() {
-    endsAt = Date.now() + REST_SECONDS * 1000;
-    secondsLeft = REST_SECONDS;
+  function start(seconds) {
+    endsAt = Date.now() + seconds * 1000;
+    secondsLeft = seconds;
     clearInterval(timer);
     timer = setInterval(tick, TICK_MS);
     screen.hold();

@@ -30,7 +30,8 @@ export function createApi({ login, accounts, reminders }: Parts) {
     {
       method: "GET",
       path: /^\/api\/lifts\/([\d-]+)$/,
-      handle: async ({ match, account }) => resultReply(account.lifts.workout(match[1]!)),
+      handle: async ({ url, match, account }) =>
+        resultReply(account.lifts.workout(match[1]!, workoutIn(url))),
     },
     { method: "PUT", path: /^\/api\/lifts\/([\d-]+)$/, handle: saveLifts },
     { method: "GET", path: /^\/api\/reminders$/, handle: async () => ok(reminders.info()) },
@@ -54,13 +55,12 @@ export function createApi({ login, accounts, reminders }: Parts) {
   }
 
   async function listLifts({ url, account }: Request) {
-    return resultReply(
-      account.lifts.range(url.searchParams.get("from"), url.searchParams.get("to")),
-    );
+    const range = account.lifts.range(url.searchParams.get("from"), url.searchParams.get("to"));
+    return resultReply({ ...range, nextPushPull: account.lifts.nextPushPull() });
   }
 
-  async function saveLifts({ req, match, account }: Request) {
-    return resultReply(await account.lifts.save(match[1]!, await readJson(req)));
+  async function saveLifts({ req, url, match, account }: Request) {
+    return resultReply(await account.lifts.save(match[1]!, await readJson(req), workoutIn(url)));
   }
 
   async function subscribe({ req, username }: Request) {
@@ -106,6 +106,10 @@ export function createApi({ login, accounts, reminders }: Parts) {
     }
     return routeForUser(req, url);
   };
+}
+
+function workoutIn(url: URL) {
+  return url.searchParams.get("workout") ?? undefined;
 }
 
 function resultReply(result: object, errorStatus = 400): Reply {

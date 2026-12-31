@@ -26,7 +26,7 @@ Things to know:
 - Reminders, installing the app on a phone and keeping the screen on need HTTPS, except on the computer that runs the app. Tell me this before I pick how to open it.
 - If I want reminders, set PUSH_CONTACT to an `https://` or `mailto:` contact of mine.
 - The stretch clips aren't in the repo. The app works without them. Offer to make them with the steps under "Clips".
-- The lifts are in public/lifts.js and the stretches in public/routines.js. Ask if I want to change them, and run the tests again if I do.
+- The lifts are in public/lifts.js, the workouts in public/workouts.js and the stretches in public/routines.js. Ask if I want to change them, and run the tests again if I do.
 - What to back up: the `data` folder, or wherever FITNESS_DATA points.
 ```
 
@@ -46,11 +46,13 @@ A past day with no check-in shows as missed, but only from the first check-in ev
 
 ## Lifts
 
-The lifts, their order and how much each goes up are in `public/lifts.js`. Everyone gets the same list. Each lift has a weight and three sets of reps. The page saves 0.6 seconds after the last change, and also when the phone hides the page.
+Tap Lift to pick a workout. Full body is six lifts with free weights, logged in pounds. The other four are a 4-day push/pull plan for a cable machine that sits on the floor and shows kilograms for each side, plus a pull-up bar: Push 1, Pull 1, Push 2 and Pull 2. The menu marks the next one in that order. To log or fix a past day, tap it on the calendar and pick the workout there.
 
-Each lift starts at the weight from the last day it was logged. If that day had 7 or more reps on all three sets, it starts 5 lb higher instead. Before a lift's first log the weight is blank, except pull-ups, which start at bodyweight with 0 lb added. A lift with no reps entered isn't saved. To start from an old log, log it on its past day from the calendar.
+The lifts are in `public/lifts.js`, with each one's unit, sets, reps and how much it goes up. The workouts, their order, rests and length estimates are in `public/workouts.js`. Everyone gets the same list. The page saves 0.6 seconds after the last change, and also when the phone hides the page. Saving a workout replaces only that workout's lifts, so a day can hold more than one.
 
-The set boxes show last time's reps in grey, unless the weight went up. Filling in a set on today's page starts a 90-second rest countdown. It beeps for the last 3 seconds, beeps and vibrates at the end, and keeps the screen on while it runs.
+Each lift starts at the weight from the last day it was logged. If every set that day reached the lift's top reps, it starts one step heavier instead: 7 reps and 5 lb for the free weights, and the top of the range and 1 kg for the cable lifts. A cable lift and its free weight version keep separate histories, and pull-ups share one. Before a lift's first log the weight is blank, except pull-ups, which start at bodyweight with 0 lb added. A lift with no reps entered isn't saved.
+
+The set boxes show last time's reps in grey, unless the weight went up. Filling in a set on today's page starts a rest countdown of 90 seconds. The last two lifts of a push/pull workout are done back to back, so the first one starts no rest and the second starts 60 seconds. The countdown beeps for the last 3 seconds, beeps and vibrates at the end, and keeps the screen on while it runs.
 
 ## Stretch routine
 

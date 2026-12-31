@@ -9,11 +9,11 @@ import { createStretchScreen } from "./stretch-screen.js";
 import { createTimesPage } from "./times-page.js";
 import { showToast } from "./toast.js";
 import { createWorkoutScreen } from "./workout-screen.js";
+import { findWorkout, FULL_BODY } from "./workouts.js";
 
 const VIEWS = ["login", "home", "session", "finished", "times", "workout"];
 const ROUTINE_HASH_PREFIX = "#stretch-";
-const TODAYS_LIFT_HASH = "#lift";
-const LIFT_HASH_PREFIX = "#lift-";
+const LIFT_HASH = /^#lift(?:-([a-z][a-z0-9-]*?))?(?:-(\d{4}-\d{2}-\d{2}))?$/;
 
 let times = {};
 
@@ -98,12 +98,14 @@ function routineInHash(hash) {
   return Object.hasOwn(ROUTINES, routineId ?? "") ? routineId : null;
 }
 
-function liftDateInHash(hash) {
-  if (hash === TODAYS_LIFT_HASH) {
-    return today();
+function liftInHash(hash) {
+  const match = LIFT_HASH.exec(hash);
+  if (!match) {
+    return null;
   }
-  const date = hash.startsWith(LIFT_HASH_PREFIX) ? hash.slice(LIFT_HASH_PREFIX.length) : null;
-  return isDate(date) && date <= today() ? date : null;
+  const workout = findWorkout(match[1] ?? FULL_BODY.id);
+  const date = match[2] ?? today();
+  return workout && isDate(date) && date <= today() ? { workout, date } : null;
 }
 
 function route() {
@@ -116,10 +118,10 @@ function route() {
     return;
   }
   stretchScreen.stop();
-  const liftDate = liftDateInHash(location.hash);
-  if (liftDate) {
+  const lift = liftInHash(location.hash);
+  if (lift) {
     showView("workout");
-    workoutScreen.open(liftDate).catch(reportError);
+    workoutScreen.open(lift.date, lift.workout).catch(reportError);
   } else if (location.hash === "#finished") {
     showView("finished");
   } else if (location.hash === "#times") {

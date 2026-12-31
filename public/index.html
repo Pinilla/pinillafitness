@@ -45,7 +45,9 @@
         <h2 id="today-label" class="today-label"></h2>
         <p id="today-status" class="today-status" aria-live="polite"></p>
         <div class="choices">
-          <a id="lift" class="choice lift" href="#lift">Lift</a>
+          <button id="lift" class="choice lift" aria-expanded="false" aria-controls="workouts">
+            Lift
+          </button>
           <button
             id="stretch"
             class="choice stretch"
@@ -55,6 +57,7 @@
             Stretch
           </button>
         </div>
+        <div id="workouts" class="routines" hidden></div>
         <div id="routines" class="routines" hidden>
           <a class="routine" href="#stretch-full" data-routine="full"
             ><span>Full body</span><span class="muted" data-length="full"></span
@@ -130,7 +133,7 @@
     <main id="workout" class="workout" hidden>
       <header class="top">
         <a class="link" href="#">‹ Back</a>
-        <h1>Lift</h1>
+        <h1 id="workout-name"></h1>
       </header>
       <p class="workout-day">
         <span id="workout-date"></span> <span id="workout-status" class="muted"></span>
@@ -160,7 +163,10 @@
         <label><input type="checkbox" name="activity" value="lift" /> Lift</label>
         <label><input type="checkbox" name="activity" value="stretch" /> Stretch</label>
         <ul id="day-lifts" class="day-lifts"></ul>
-        <button id="day-log-lifts" value="lifts" class="link">Log lifts</button>
+        <div class="day-workout">
+          <select id="day-workout" aria-label="Workout to log"></select>
+          <button id="day-log-lifts" value="lifts" class="link">Log lifts</button>
+        </div>
         <div class="row">
           <button value="cancel" class="secondary">Cancel</button>
           <button value="save" class="primary">Save</button>

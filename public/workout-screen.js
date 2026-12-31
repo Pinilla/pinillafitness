@@ -1,35 +1,39 @@
 import { request } from "./api.js";
 import { longDate, shortDate, today } from "./dates.js";
 import { byId, element } from "./dom.js";
-import { findLift, formatSets, REPS_LIMITS, TOP_REPS, WEIGHT_LIMITS } from "./lifts.js";
+import { findLift, formatSets, REPS_LIMITS } from "./lifts.js";
 import { createRestTimer } from "./rest-timer.js";
+import { restSecondsAfter } from "./workouts.js";
 
 const SAVE_DELAY_MS = 600;
 
 export function createWorkoutScreen({ onCheckIn, onDone, onError }) {
   let date = null;
+  let workout = null;
   let cards = [];
   let saveTimer = null;
   let saving = Promise.resolve();
   const rest = createRestTimer();
 
-  async function open(newDate) {
+  async function open(newDate, newWorkout) {
     date = newDate;
+    workout = newWorkout;
     cards = [];
-    renderHeading(newDate);
+    renderHeading(newDate, newWorkout);
     byId("workout-lifts").replaceChildren();
-    const workout = await request("GET", `/api/lifts/${newDate}`);
-    if (date !== newDate) {
+    const { lifts } = await request("GET", liftsPath(newDate, newWorkout));
+    if (date !== newDate || workout !== newWorkout) {
       return;
     }
-    cards = workout.lifts.map((plan) => liftCard(plan, recordEntry));
-    byId("workout-lifts").replaceChildren(...cards.map((card) => card.section));
+    cards = lifts.map((plan) => liftCard(plan, recordEntry));
+    byId("workout-lifts").replaceChildren(...cardSections(cards, newWorkout));
   }
 
   function close() {
     saveNow();
     rest.stop();
     date = null;
+    workout = null;
     cards = [];
     return saving;
   }
@@ -37,11 +41,20 @@ export function createWorkoutScreen({ onCheckIn, onDone, onError }) {
   function recordEntry(card, finishedSet) {
     showCardState(card);
     if (finishedSet && date === today()) {
-      rest.start();
+      restAfter(card);
     }
     byId("workout-status").textContent = "";
     clearTimeout(saveTimer);
     saveTimer = setTimeout(saveNow, SAVE_DELAY_MS);
+  }
+
+  function restAfter(card) {
+    const seconds = restSecondsAfter(workout, card.id);
+    if (seconds > 0) {
+      rest.start(seconds);
+    } else {
+      rest.stop();
+    }
   }
 
   function saveNow() {
@@ -51,13 +64,14 @@ export function createWorkoutScreen({ onCheckIn, onDone, onError }) {
     clearTimeout(saveTimer);
     saveTimer = null;
     const forDate = date;
+    const path = liftsPath(date, workout);
     const lifts = enteredLifts(cards);
-    saving = saving.then(() => send(forDate, lifts));
+    saving = saving.then(() => send(forDate, path, lifts));
   }
 
-  async function send(forDate, lifts) {
+  async function send(forDate, path, lifts) {
     try {
-      await request("PUT", `/api/lifts/${forDate}`, { lifts });
+      await request("PUT", path, { lifts });
       showStatus(forDate, "Saved.");
     } catch (error) {
       showStatus(forDate, "Not saved yet. Change any number to try again.");
@@ -97,7 +111,29 @@ export function createWorkoutScreen({ onCheckIn, onDone, onError }) {
   return { open, close };
 }
 
-function renderHeading(date) {
+function liftsPath(date, workout) {
+  return `/api/lifts/${date}?workout=${workout.id}`;
+}
+
+function cardSections(cards, workout) {
+  const inPair = (card) => workout.pair.includes(card.id);
+  const singles = cards.filter((card) => !inPair(card)).map((card) => card.section);
+  const paired = cards.filter(inPair).map((card) => card.section);
+  return paired.length ? [...singles, pairGroup(paired)] : singles;
+}
+
+function pairGroup(sections) {
+  return element("div", { className: "pair" }, [
+    element("p", {
+      className: "pair-label",
+      textContent: "Back to back: one set of each, then rest",
+    }),
+    ...sections,
+  ]);
+}
+
+function renderHeading(date, workout) {
+  byId("workout-name").textContent = workout.name;
   byId("workout-date").textContent = longDate(date);
   byId("workout-status").textContent = "";
   byId("workout-check-in").hidden = date !== today();
@@ -105,7 +141,7 @@ function renderHeading(date) {
 
 function liftCard(plan, onEntry) {
   const lift = findLift(plan.id);
-  const weight = weightInput(plan.weight);
+  const weight = weightInput(lift, plan.weight);
   const sets = plan.reps.map((count, index) => repsInput(count, placeholderFor(plan, index)));
   const hint = element("p", {
     className: "error",
@@ -138,15 +174,30 @@ function listenForSet(input, onChange) {
 }
 
 function notesFor(lift, plan) {
-  const notes = [element("p", { className: "muted note", textContent: lastTimeText(lift, plan) })];
+  const notes = [mutedNote(lastTimeText(lift, plan))];
   if (plan.goUp) {
-    const text = `${TOP_REPS} on every set last time, so it's up ${lift.step} lb.`;
-    notes.push(element("p", { className: "go-up note", textContent: text }));
+    notes.push(element("p", { className: "go-up note", textContent: goUpText(lift, plan) }));
   }
-  if (lift.eachLeg) {
-    notes.push(element("p", { className: "muted note", textContent: "Reps are for each leg." }));
+  if (lift.kit) {
+    notes.unshift(mutedNote(`${lift.kit}. ${repGoal(lift)}`));
+  } else if (lift.eachLeg) {
+    notes.push(mutedNote("Reps are for each leg."));
   }
   return notes;
+}
+
+function mutedNote(text) {
+  return element("p", { className: "muted note", textContent: text });
+}
+
+function repGoal(lift) {
+  return `${lift.lowReps} to ${lift.topReps} reps${lift.eachLeg ? " each leg" : ""}.`;
+}
+
+function goUpText(lift, plan) {
+  const change =
+    plan.weight > plan.last.weight ? `it's up ${lift.unit.step} ${lift.unit.label}` : "";
+  return `${lift.topReps} on every set last time${change ? `, so ${change}` : ""}.`;
 }
 
 function lastTimeText(lift, plan) {
@@ -156,25 +207,28 @@ function lastTimeText(lift, plan) {
   return `Last time, ${shortDate(plan.last.date)}: ${formatSets(lift, plan.last)}`;
 }
 
-function weightInput(weight) {
+function weightInput(lift, weight) {
   return element("input", {
     type: "number",
     inputMode: "decimal",
     value: weight === null ? "" : String(weight),
     placeholder: "0",
-    ...WEIGHT_LIMITS,
+    ...lift.unit.limits,
   });
 }
 
 function weightRow(lift, input, onStep) {
-  const unit = lift.bodyweight ? "lb added" : "lb";
+  const { label, step } = lift.unit;
   return element("div", { className: "weight-row" }, [
-    stepButton(input, -lift.step, `${lift.step} lb less`, onStep),
+    stepButton(input, -step, `${step} ${label} less`, onStep),
     element("label", { className: "weight-field" }, [
       input,
-      element("span", { className: "muted", textContent: unit }),
+      element("span", {
+        className: "muted",
+        textContent: lift.bodyweight ? `${label} added` : label,
+      }),
     ]),
-    stepButton(input, lift.step, `${lift.step} lb more`, onStep),
+    stepButton(input, step, `${step} ${label} more`, onStep),
   ]);
 }
 

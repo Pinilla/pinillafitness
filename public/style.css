@@ -240,6 +240,36 @@ a {
   padding: 6px;
 }
 
+.menu-label {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+}
+.workout-title {
+  display: grid;
+}
+.workout-title .muted {
+  font-size: 0.85rem;
+}
+.routine .length {
+  white-space: nowrap;
+}
+.routine.next {
+  border-color: var(--lift);
+}
+.badge {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--lift);
+  color: #fff;
+  font-size: 0.75rem;
+}
+@media (prefers-color-scheme: dark) {
+  .badge {
+    color: #111;
+  }
+}
+
 .month-nav {
   display: flex;
   align-items: center;
@@ -533,6 +563,14 @@ a {
   margin-top: 8px;
   font-size: 0.9rem;
 }
+.pair {
+  border-left: 4px solid var(--lift);
+  padding-left: 12px;
+}
+.pair-label {
+  margin: 0 0 10px;
+  font-weight: 600;
+}
 .rest {
   position: sticky;
   bottom: calc(12px + env(safe-area-inset-bottom));
@@ -625,8 +663,19 @@ legend {
 .day-lifts li .muted {
   text-align: right;
 }
-#day-log-lifts {
-  padding: 10px 0 0;
+.day-workout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+.day-workout select {
+  font: inherit;
+  color: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
 }
 
 .sheet .row {
