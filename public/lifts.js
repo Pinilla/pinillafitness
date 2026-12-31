@@ -1,28 +1,138 @@
-export const SETS = 3;
-export const TOP_REPS = 7;
-export const REST_SECONDS = 90;
 export const REPS_LIMITS = { min: 0, max: 99, step: 1 };
-export const WEIGHT_LIMITS = { min: 0, max: 2000, step: 0.25 };
+
+const POUNDS = { label: "lb", step: 5, limits: { min: 0, max: 2000, step: 0.25 } };
+const KNOB_LIMITS = { min: 0, max: 75, step: 1 };
+const KILOS_A_SIDE = { label: "kg a side", step: 1, limits: KNOB_LIMITS };
+const KILOS_ON_ONE_CABLE = { label: "kg on one cable", step: 1, limits: KNOB_LIMITS };
+
+const FREE_WEIGHT = { unit: POUNDS, sets: 3, topReps: 7 };
+const CABLE = { unit: KILOS_A_SIDE, sets: 3 };
+const SMALL_CABLE = { unit: KILOS_A_SIDE, sets: 2 };
+const ONE_LEG_CABLE = { unit: KILOS_ON_ONE_CABLE, sets: 2, eachLeg: true };
 
 export const LIFTS = [
-  { id: "overhead-press", name: "Overhead press", step: 5 },
-  { id: "pull-ups", name: "Pull-ups", step: 5, bodyweight: true },
-  { id: "bench-press", name: "Bench press", step: 5 },
-  { id: "standing-rows", name: "Standing rows", step: 5 },
-  { id: "split-squats", name: "Bulgarian split squats", step: 5, eachLeg: true },
-  { id: "hip-thrusts", name: "Hip thrusts", step: 5 },
+  { ...FREE_WEIGHT, id: "overhead-press", name: "Overhead press" },
+  { ...FREE_WEIGHT, id: "pull-ups", name: "Pull-ups", bodyweight: true },
+  { ...FREE_WEIGHT, id: "bench-press", name: "Bench press" },
+  { ...FREE_WEIGHT, id: "standing-rows", name: "Standing rows" },
+  { ...FREE_WEIGHT, id: "split-squats", name: "Bulgarian split squats", eachLeg: true },
+  { ...FREE_WEIGHT, id: "hip-thrusts", name: "Hip thrusts" },
+  {
+    ...CABLE,
+    id: "cable-bench-press",
+    name: "Bench press",
+    kit: "Bar, bench",
+    lowReps: 6,
+    topReps: 8,
+  },
+  {
+    ...CABLE,
+    id: "cable-split-squats",
+    name: "Bulgarian split squats",
+    kit: "Handles, bench",
+    lowReps: 8,
+    topReps: 10,
+    eachLeg: true,
+  },
+  {
+    ...CABLE,
+    id: "cable-overhead-press",
+    name: "Overhead press",
+    kit: "Bar, standing",
+    lowReps: 6,
+    topReps: 8,
+  },
+  {
+    ...CABLE,
+    id: "cable-incline-press",
+    name: "Incline press",
+    kit: "Handles, bench at 30°",
+    lowReps: 8,
+    topReps: 10,
+  },
+  {
+    ...CABLE,
+    id: "cable-romanian-deadlifts",
+    name: "Romanian deadlifts",
+    kit: "Bar",
+    lowReps: 8,
+    topReps: 10,
+  },
+  {
+    ...CABLE,
+    id: "cable-bent-over-rows",
+    name: "Bent-over rows",
+    kit: "Bar",
+    lowReps: 8,
+    topReps: 10,
+  },
+  {
+    ...CABLE,
+    id: "cable-hip-thrusts",
+    name: "Hip thrusts",
+    kit: "Bar with a pad, bench",
+    lowReps: 8,
+    topReps: 10,
+  },
+  {
+    ...CABLE,
+    id: "cable-chest-supported-rows",
+    name: "Chest-supported rows",
+    kit: "Handles, face down on the bench at 30°",
+    lowReps: 10,
+    topReps: 12,
+  },
+  {
+    ...SMALL_CABLE,
+    id: "cable-lateral-raises",
+    name: "Lateral raises",
+    kit: "Handles",
+    lowReps: 12,
+    topReps: 15,
+  },
+  {
+    ...SMALL_CABLE,
+    id: "cable-triceps-extensions",
+    name: "Overhead triceps extensions",
+    kit: "Handles",
+    lowReps: 10,
+    topReps: 12,
+  },
+  {
+    ...SMALL_CABLE,
+    id: "cable-reverse-flies",
+    name: "Reverse flies",
+    kit: "Handles, bent over",
+    lowReps: 12,
+    topReps: 15,
+  },
+  { ...SMALL_CABLE, id: "cable-curls", name: "Curls", kit: "Handles", lowReps: 10, topReps: 12 },
+  {
+    ...ONE_LEG_CABLE,
+    id: "cable-leg-extensions",
+    name: "Leg extensions",
+    kit: "Ankle strap, bench",
+    lowReps: 10,
+    topReps: 12,
+  },
+  {
+    ...ONE_LEG_CABLE,
+    id: "cable-leg-curls",
+    name: "Standing leg curls",
+    kit: "Ankle strap",
+    lowReps: 10,
+    topReps: 12,
+  },
 ];
 
 export function findLift(id) {
   return LIFTS.find((lift) => lift.id === id) ?? null;
 }
 
-export function isAllowedWeight(weight) {
+export function isAllowedWeight(lift, weight) {
+  const { min, max, step } = lift.unit.limits;
   return (
-    typeof weight === "number" &&
-    weight >= WEIGHT_LIMITS.min &&
-    weight <= WEIGHT_LIMITS.max &&
-    Number.isInteger(weight / WEIGHT_LIMITS.step)
+    typeof weight === "number" && weight >= min && weight <= max && Number.isInteger(weight / step)
   );
 }
 
@@ -31,10 +141,11 @@ export function isAllowedReps(reps) {
 }
 
 export function formatWeight(lift, weight) {
+  const amount = `${weight} ${lift.unit.label}`;
   if (!lift.bodyweight) {
-    return `${weight} lb`;
+    return amount;
   }
-  return weight > 0 ? `Bodyweight + ${weight} lb` : "Bodyweight";
+  return weight > 0 ? `Bodyweight + ${amount}` : "Bodyweight";
 }
 
 export function formatSets(lift, log) {

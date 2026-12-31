@@ -5,13 +5,16 @@ import { byId, element, openDialog } from "./dom.js";
 import { findLift, formatSets } from "./lifts.js";
 import { ROUTINES, routineSeconds } from "./routines.js";
 import { showToast } from "./toast.js";
+import { FULL_BODY, PUSH_PULL, workoutMinutes, WORKOUTS, workoutsLogged } from "./workouts.js";
 
 const ACTIVITY_NAMES = { lift: "lift", stretch: "stretch" };
+const MENUS = { lift: "workouts", stretch: "routines" };
 
 export function createHome({ getTimes, onError }) {
   let checkIns = {};
   let liftDays = {};
   let first = null;
+  let nextPushPull = PUSH_PULL[0].id;
   let month = currentMonth();
   let openDate = null;
 
@@ -24,10 +27,12 @@ export function createHome({ getTimes, onError }) {
     checkIns = { ...outsideRange(checkIns, from, to), ...data.checkIns };
     liftDays = { ...outsideRange(liftDays, from, to), ...lifts.lifts };
     first = data.first;
+    nextPushPull = lifts.nextPushPull;
   }
 
   function render() {
     renderToday(activitiesOn(today()));
+    renderWorkouts(workoutsLogged(liftDays[today()] ?? {}), nextPushPull);
     renderCalendar();
     renderRoutineLengths(getTimes());
   }
@@ -90,13 +95,14 @@ export function createHome({ getTimes, onError }) {
       box.checked = activitiesOn(date).includes(box.value);
     }
     renderDayLifts(liftDays[date] ?? {});
+    byId("day-workout").value = (workoutsLogged(liftDays[date] ?? {})[0] ?? FULL_BODY).id;
     openDialog("day-dialog");
   }
 
   async function answerDay() {
     const answer = byId("day-dialog").returnValue;
     if (answer === "lifts") {
-      location.hash = `#lift-${openDate}`;
+      location.hash = `#lift-${byId("day-workout").value}-${openDate}`;
     } else if (answer === "save") {
       await saveOpenDay();
     }
@@ -118,7 +124,10 @@ export function createHome({ getTimes, onError }) {
     return (...args) => Promise.resolve(handler(...args)).catch(onError);
   }
 
-  byId("stretch").addEventListener("click", toggleRoutines);
+  byId("day-workout").replaceChildren(...WORKOUTS.map(workoutOption));
+  for (const buttonId of Object.keys(MENUS)) {
+    byId(buttonId).addEventListener("click", () => toggleMenu(buttonId));
+  }
   byId("prev-month").addEventListener(
     "click",
     safely(() => moveMonth(-1)),
@@ -146,10 +155,45 @@ function renderRoutineLengths(times) {
   }
 }
 
-function toggleRoutines() {
-  const opening = byId("routines").hidden;
-  byId("routines").hidden = !opening;
-  byId("stretch").setAttribute("aria-expanded", String(opening));
+function renderWorkouts(doneToday, nextId) {
+  const link = (workout) =>
+    workoutLink(workout, doneToday.includes(workout), workout.id === nextId);
+  byId("workouts").replaceChildren(
+    link(FULL_BODY),
+    element("p", { className: "muted menu-label", textContent: "4-day push/pull" }),
+    ...PUSH_PULL.map(link),
+  );
+}
+
+function workoutLink(workout, isDone, isNext) {
+  const row = element("a", { className: "routine", href: `#lift-${workout.id}` }, [
+    element("span", { className: "workout-title" }, [
+      element("span", { textContent: isDone ? `${workout.name} ✓` : workout.name }),
+      element("span", { className: "muted", textContent: workout.focus }),
+    ]),
+    element("span", {
+      className: "muted length",
+      textContent: `about ${workoutMinutes(workout)} min`,
+    }),
+  ]);
+  if (isNext) {
+    row.classList.add("next");
+    row.firstChild.firstChild.append(element("span", { className: "badge", textContent: "Next" }));
+  }
+  return row;
+}
+
+function workoutOption(workout) {
+  return element("option", { value: workout.id, textContent: workout.name });
+}
+
+function toggleMenu(buttonId) {
+  const opening = byId(MENUS[buttonId]).hidden;
+  for (const [button, menu] of Object.entries(MENUS)) {
+    const open = opening && button === buttonId;
+    byId(menu).hidden = !open;
+    byId(button).setAttribute("aria-expanded", String(open));
+  }
 }
 
 function renderDayLifts(lifts) {

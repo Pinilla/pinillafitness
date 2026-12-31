@@ -110,3 +110,14 @@ test("logging a lift checks in the day as a lift", async () => {
   const days = await call(pinilla, "GET", "/api/checkins?from=2026-11-20&to=2026-11-20");
   assert.deepEqual(days.body.checkIns, { "2026-11-20": ["lift"] });
 });
+
+test("a push/pull workout saves under its own name and moves the next one along", async () => {
+  const { cookie } = await logIn("sam", "sam-password");
+  const body = { lifts: { "cable-bench-press": { weight: 20, reps: [8, 8, 8] } } };
+  const saved = await call(cookie, "PUT", "/api/lifts/2026-11-20?workout=push-1", body);
+  assert.equal(saved.status, 200);
+  const plan = await call(cookie, "GET", "/api/lifts/2026-11-24?workout=push-1");
+  assert.equal(plan.body.lifts[0].weight, 21);
+  const range = await call(cookie, "GET", "/api/lifts?from=2026-11-20&to=2026-11-24");
+  assert.equal(range.body.nextPushPull, "pull-1");
+});
