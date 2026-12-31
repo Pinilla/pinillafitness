@@ -3,12 +3,12 @@ export const REPS_LIMITS = { min: 0, max: 99, step: 1 };
 const POUNDS = { label: "lb", step: 5, limits: { min: 0, max: 2000, step: 0.25 } };
 const KNOB_LIMITS = { min: 0, max: 75, step: 1 };
 const KILOS_A_SIDE = { label: "kg a side", step: 1, limits: KNOB_LIMITS };
-const KILOS_ON_ONE_CABLE = { label: "kg on one cable", step: 1, limits: KNOB_LIMITS };
+const ONE_CABLE_KILOS = { label: "kg", step: 1, limits: KNOB_LIMITS };
 
 const FREE_WEIGHT = { unit: POUNDS, sets: 3, topReps: 7 };
 const CABLE = { unit: KILOS_A_SIDE, sets: 3 };
 const SMALL_CABLE = { unit: KILOS_A_SIDE, sets: 2 };
-const ONE_LEG_CABLE = { unit: KILOS_ON_ONE_CABLE, sets: 2, eachLeg: true };
+const ONE_LEG_CABLE = { unit: ONE_CABLE_KILOS, sets: 2, eachLeg: true };
 
 export const LIFTS = [
   { ...FREE_WEIGHT, id: "overhead-press", name: "Overhead press" },
