@@ -1,6 +1,6 @@
 import { findLift } from "./lifts.js";
 
-const REST_SECONDS = { bigLift: 90, pair: 60 };
+const REST_SECONDS = { bigLift: 90, smallLift: 60 };
 const TIMING = { warmUp: 240, perRep: 4, changeOver: 75 };
 
 export const FULL_BODY = {
@@ -16,6 +16,7 @@ export const FULL_BODY = {
     "hip-thrusts",
   ],
   pair: [],
+  finisher: [],
 };
 
 export const PUSH_PULL = [
@@ -25,6 +26,7 @@ export const PUSH_PULL = [
     focus: "Bench and split squats",
     lifts: ["cable-bench-press", "cable-split-squats"],
     pair: ["cable-lateral-raises", "cable-triceps-extensions"],
+    finisher: ["cable-crunches"],
   },
   {
     id: "pull-1",
@@ -32,6 +34,7 @@ export const PUSH_PULL = [
     focus: "Pull-ups, hamstrings and rows",
     lifts: ["pull-ups", "cable-romanian-deadlifts", "cable-bent-over-rows"],
     pair: ["cable-reverse-flies", "cable-curls"],
+    finisher: [],
   },
   {
     id: "push-2",
@@ -39,6 +42,7 @@ export const PUSH_PULL = [
     focus: "Overhead and incline press",
     lifts: ["cable-overhead-press", "cable-incline-press"],
     pair: ["cable-lateral-raises", "cable-triceps-extensions"],
+    finisher: ["cable-crunches"],
   },
   {
     id: "pull-2",
@@ -46,6 +50,7 @@ export const PUSH_PULL = [
     focus: "Hip thrusts, rows and legs",
     lifts: ["cable-hip-thrusts", "cable-chest-supported-rows"],
     pair: ["cable-leg-extensions", "cable-leg-curls"],
+    finisher: [],
   },
 ];
 
@@ -56,19 +61,19 @@ export function findWorkout(id) {
 }
 
 export function liftIds(workout) {
-  return [...workout.lifts, ...workout.pair];
+  return [...workout.lifts, ...workout.pair, ...workout.finisher];
 }
 
 export function restSecondsAfter(workout, liftId) {
-  if (!workout.pair.includes(liftId)) {
+  if (workout.lifts.includes(liftId)) {
     return REST_SECONDS.bigLift;
   }
-  return liftId === workout.pair.at(-1) ? REST_SECONDS.pair : 0;
+  return liftId === workout.pair[0] ? 0 : REST_SECONDS.smallLift;
 }
 
 export function workoutMinutes(workout) {
   const working = liftIds(workout).reduce((total, id) => total + liftSeconds(workout, id), 0);
-  const stations = workout.lifts.length + (workout.pair.length ? 1 : 0);
+  const stations = workout.lifts.length + (workout.pair.length ? 1 : 0) + workout.finisher.length;
   return Math.round((TIMING.warmUp + working + (stations - 1) * TIMING.changeOver) / 60);
 }
 

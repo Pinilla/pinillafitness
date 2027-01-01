@@ -108,6 +108,14 @@ export const LIFTS = [
   },
   { ...SMALL_CABLE, id: "cable-curls", name: "Curls", kit: "Handles", lowReps: 10, topReps: 12 },
   {
+    ...SMALL_CABLE,
+    id: "cable-crunches",
+    name: "Lying cable crunches",
+    kit: "Handles, on the floor, head toward the platform",
+    lowReps: 10,
+    topReps: 15,
+  },
+  {
     ...ONE_LEG_CABLE,
     id: "cable-leg-extensions",
     name: "Leg extensions",

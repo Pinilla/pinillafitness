@@ -1,3 +1,4 @@
+import { createClip } from "./clip.js";
 import { minutesAndSeconds } from "./dates.js";
 import { byId, element, openDialog } from "./dom.js";
 import { buildSteps } from "./routines.js";
@@ -14,6 +15,7 @@ export function createStretchScreen({ onFinished, onQuit }) {
   let timer = null;
   let pausedBeforeEnd = false;
   const screen = createScreenLock();
+  const clip = createClip(byId("session-clip"));
 
   function start(id, times) {
     if (session && routineId === id) {
@@ -24,7 +26,7 @@ export function createStretchScreen({ onFinished, onQuit }) {
     session = startSession(buildSteps(id, times), Date.now());
     timer = setInterval(() => apply("tick"), TICK_MS);
     screen.hold();
-    renderSession(session, viewSession(session, Date.now()));
+    renderSession(session, viewSession(session, Date.now()), clip);
   }
 
   function stop() {
@@ -49,7 +51,7 @@ export function createStretchScreen({ onFinished, onQuit }) {
       finish();
       return;
     }
-    renderSession(session, after);
+    renderSession(session, after, clip);
   }
 
   function finish() {
@@ -93,7 +95,6 @@ export function createStretchScreen({ onFinished, onQuit }) {
   byId("session-back").addEventListener("click", () => apply("back"));
   byId("session-end").addEventListener("click", askToEnd);
   byId("end-dialog").addEventListener("close", answerEnd);
-  byId("session-clip").addEventListener("error", hideMissingClip);
 
   return { start, stop, keepScreenOnAgain: screen.holdAgain };
 }
@@ -125,7 +126,7 @@ function cueFor(before, after) {
   return null;
 }
 
-function renderSession(session, view) {
+function renderSession(session, view, clip) {
   byId("session-progress").textContent = `${view.number} of ${view.count}`;
   byId("session-phase").textContent = phaseText(view);
   byId("session-name").textContent = view.step.name;
@@ -134,7 +135,7 @@ function renderSession(session, view) {
   byId("session-pause").textContent = view.paused ? "Resume" : "Pause";
   byId("session").dataset.phase = view.paused ? "paused" : view.phase;
   byId("session-next").textContent = nextText(session.steps[view.number]);
-  renderStretch(view.step);
+  renderStretch(view.step, clip);
 }
 
 function phaseText(view) {
@@ -159,32 +160,15 @@ function nextText(nextStep) {
   return `Next: ${nextStep.name}, ${details.join(", ")}`;
 }
 
-function renderStretch(step) {
+function renderStretch(step, clip) {
   const session = byId("session");
   if (session.dataset.stretch === step.id) {
     return;
   }
   session.dataset.stretch = step.id;
-  showClip(step.id);
+  clip.show(step.id);
   byId("session-targets").textContent = `Targets: ${step.muscles.join(", ")}`;
   byId("session-cues").replaceChildren(
     ...step.cues.map((cue) => element("li", { textContent: cue })),
   );
-}
-
-function showClip(stretchId) {
-  const clip = byId("session-clip");
-  clip.hidden = false;
-  clip.src = `/clips/${stretchId}.mp4`;
-  if (!prefersReducedMotion()) {
-    clip.play().catch(() => {});
-  }
-}
-
-function hideMissingClip() {
-  byId("session-clip").hidden = true;
-}
-
-function prefersReducedMotion() {
-  return matchMedia("(prefers-reduced-motion: reduce)").matches;
 }

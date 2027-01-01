@@ -30,9 +30,9 @@ test("every workout's lifts exist and appear once", () => {
   }
 });
 
-test("full body takes 47 minutes and each push/pull workout takes 25 to 32", () => {
+test("full body takes 47 minutes and each push/pull workout takes 28 to 32", () => {
   assert.equal(workoutMinutes(FULL_BODY), 47);
-  assert.deepEqual(PUSH_PULL.map(workoutMinutes), [27, 32, 25, 28]);
+  assert.deepEqual(PUSH_PULL.map(workoutMinutes), [32, 32, 30, 28]);
 });
 
 test("a big lift rests 90 seconds", () => {
@@ -43,6 +43,16 @@ test("a pair rests 60 seconds after its second lift and not after its first", ()
   const push = findWorkout("push-1")!;
   assert.equal(restSecondsAfter(push, "cable-lateral-raises"), 0);
   assert.equal(restSecondsAfter(push, "cable-triceps-extensions"), 60);
+});
+
+test("a finisher rests 60 seconds", () => {
+  assert.equal(restSecondsAfter(findWorkout("push-1")!, "cable-crunches"), 60);
+});
+
+test("both push workouts end with crunches", () => {
+  for (const id of ["push-1", "push-2"]) {
+    assert.equal(liftIds(findWorkout(id)!).at(-1), "cable-crunches");
+  }
 });
 
 test("a day's workouts are the ones with a lift no other workout has", () => {

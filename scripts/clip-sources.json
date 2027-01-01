@@ -60,5 +60,132 @@
     "start": 0,
     "end": 6,
     "crop": [0, 0.3, 1, 0.42]
+  },
+  "cable-bench-press": {
+    "url": "https://www.innodigym.com/cdn/shop/t/58/assets/idg-lx-027.mp4",
+    "channel": "Innodigym",
+    "title": "Lying Chest Press",
+    "start": 0,
+    "end": 4,
+    "crop": [0, 0.22, 1, 0.62]
+  },
+  "cable-split-squats": {
+    "video": "TEXl2b3__S4",
+    "channel": "PureGym",
+    "title": "How To Do Bulgarian Split Squats",
+    "start": 1.1,
+    "end": 8,
+    "crop": [0.18, 0.04, 0.56, 0.86]
+  },
+  "cable-lateral-raises": {
+    "video": "Yk-VIy5DTws",
+    "channel": "PriorityStrength",
+    "title": "Dual Cable Lateral Raise",
+    "start": 3.9,
+    "end": 9.4,
+    "crop": [0.16, 0.12, 0.5, 0.84]
+  },
+  "cable-triceps-extensions": {
+    "url": "https://www.innodigym.com/cdn/shop/t/58/assets/idg-lx-042.mp4",
+    "channel": "Innodigym",
+    "title": "Seated Shoulder Press",
+    "start": 0,
+    "end": 4,
+    "crop": [0, 0.2, 1, 0.64]
+  },
+  "cable-crunches": {
+    "video": "uzrJDcXJaF0",
+    "channel": "Global Fitness Training",
+    "title": "Lying cable crunch",
+    "start": 1.9,
+    "end": 8,
+    "crop": [0, 0, 1, 0.93]
+  },
+  "pull-ups": {
+    "url": "https://www.innodigym.com/cdn/shop/t/58/assets/idg-l11-0007n-m.mp4",
+    "channel": "Innodigym",
+    "title": "Neutral-Grip Pull-Up",
+    "start": 4.5,
+    "end": 10.5,
+    "crop": [0, 0.05, 1, 0.78]
+  },
+  "cable-romanian-deadlifts": {
+    "url": "https://www.innodigym.com/cdn/shop/t/58/assets/idg-l11-1348n-f.mp4",
+    "channel": "Innodigym",
+    "title": "Romanian Deadlift",
+    "start": 0,
+    "end": 5,
+    "crop": [0, 0.1, 1, 0.72]
+  },
+  "cable-bent-over-rows": {
+    "video": "uQ9_OZ5pHgA",
+    "channel": "Live Lean TV Daily Exercises",
+    "title": "How To: Cable Bent Over Row With Dual Hook Straight Bar",
+    "start": 46.5,
+    "end": 54,
+    "crop": [0.33, 0.1, 0.3, 0.88]
+  },
+  "cable-reverse-flies": {
+    "video": "-u6IydIMJQA",
+    "channel": "Virtuagym",
+    "title": "Reverse Fly Bent Over - Pulley Low",
+    "start": 7.9,
+    "end": 14.3,
+    "crop": [0.2, 0.03, 0.6, 0.95]
+  },
+  "cable-curls": {
+    "video": "XmcnFzjIBmo",
+    "channel": "Innodigym",
+    "title": "Full Body Workout With Innodigym P1 Max Smart Home Gym",
+    "start": 3.35,
+    "end": 5.1
+  },
+  "cable-overhead-press": {
+    "url": "https://www.innodigym.com/cdn/shop/t/58/assets/idg-lx-048.mp4",
+    "channel": "Innodigym",
+    "title": "Standing Curl, Back View",
+    "start": 1,
+    "end": 3,
+    "crop": [0, 0.03, 1, 0.87]
+  },
+  "cable-incline-press": {
+    "video": "K88hDCAfjMU",
+    "channel": "My PT Hub",
+    "title": "Incline Cable Chest Press",
+    "start": 3.1,
+    "end": 7.7,
+    "crop": [0.3, 0.02, 0.55, 0.96]
+  },
+  "cable-hip-thrusts": {
+    "url": "https://www.innodigym.com/cdn/shop/t/58/assets/idg-l11-1001n-f.mp4",
+    "channel": "Innodigym",
+    "title": "Wide-Stance Hip Thrust",
+    "start": 4.5,
+    "end": 8,
+    "crop": [0, 0.38, 1, 0.5]
+  },
+  "cable-chest-supported-rows": {
+    "video": "Nx0TzjgsI-0",
+    "channel": "PureGym",
+    "title": "How To Do An Incline Dumbbell Row",
+    "start": 2.3,
+    "end": 9,
+    "crop": [0.12, 0.22, 0.68, 0.7]
+  },
+  "cable-leg-extensions": {
+    "video": "yb4HaBbx688",
+    "channel": "Rehab My Patient",
+    "title": "Seated Leg Extension Cable",
+    "start": 12.3,
+    "end": 17.9,
+    "crop": [0.25, 0.1, 0.55, 0.9]
+  },
+  "cable-leg-curls": {
+    "video": "B9jolk_SN1Q",
+    "channel": "Martyn Pace",
+    "title": "Cable Hamstring Curl - Standing",
+    "start": 23,
+    "end": 28.6,
+    "crop": [0.25, 0.02, 0.5, 0.96]
   }
 }
