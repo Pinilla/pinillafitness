@@ -1,9 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { howToIds } from "../public/how-to.js";
 import { stretchIds } from "../public/routines.js";
 
-type ClipSource = { video: string; start: number; end: number; crop?: number[] };
+type ClipSource = { video?: string; url?: string; start: number; end: number; crop?: number[] };
 
 const sources = JSON.parse(
   readFileSync(new URL("../scripts/clip-sources.json", import.meta.url), "utf8"),
@@ -14,6 +15,19 @@ test("every stretch in a routine has a clip source", () => {
     stretchIds().filter((id) => !sources[id]),
     [],
   );
+});
+
+test("every lift with a how-to has a clip source", () => {
+  assert.deepEqual(
+    howToIds().filter((id) => !sources[id]),
+    [],
+  );
+});
+
+test("each clip names one place to download it from", () => {
+  for (const [id, { video, url }] of Object.entries(sources)) {
+    assert.ok(Boolean(video) !== Boolean(url), id);
+  }
 });
 
 test("each clip ends after it starts and lasts under 15 seconds", () => {

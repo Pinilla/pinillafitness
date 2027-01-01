@@ -25,7 +25,7 @@ install system software, change the firewall or use sudo.
 Things to know:
 - Reminders, installing the app on a phone and keeping the screen on need HTTPS, except on the computer that runs the app. Tell me this before I pick how to open it.
 - If I want reminders, set PUSH_CONTACT to an `https://` or `mailto:` contact of mine.
-- The stretch clips aren't in the repo. The app works without them. Offer to make them with the steps under "Clips".
+- The stretch and lift clips aren't in the repo. The app works without them. Offer to make them with the steps under "Clips".
 - The lifts are in public/lifts.js, the workouts in public/workouts.js and the stretches in public/routines.js. Ask if I want to change them, and run the tests again if I do.
 - What to back up: the `data` folder, or wherever FITNESS_DATA points.
 ```
@@ -52,7 +52,9 @@ The lifts are in `public/lifts.js`, with each one's unit, sets, reps and how muc
 
 Each lift starts at the weight from the last day it was logged. If every set that day reached the lift's top reps, it starts one step heavier instead: 7 reps and 5 lb for the free weights, and the top of the range and 1 kg for the cable lifts. A cable lift and its free weight version keep separate histories, and pull-ups share one. Before a lift's first log the weight is blank, except pull-ups, which start at bodyweight with 0 lb added. A lift with no reps entered isn't saved.
 
-The set boxes show last time's reps in grey, unless the weight went up. Filling in a set on today's page starts a rest countdown of 90 seconds. The last two lifts of a push/pull workout are done back to back, so the first one starts no rest and the second starts 60 seconds. The countdown beeps for the last 3 seconds, beeps and vibrates at the end, and keeps the screen on while it runs.
+The set boxes show last time's reps in grey, unless the weight went up. Filling in a set on today's page starts a rest countdown of 90 seconds. Each push/pull workout has a pair of lifts done back to back, so the first one starts no rest and the second starts 60 seconds. The push workouts end with crunches, which also rest 60 seconds. The countdown beeps for the last 3 seconds, beeps and vibrates at the end, and keeps the screen on while it runs.
+
+Each push/pull lift has a "How to" button that opens a looping clip, a diagram of where the platform, bench and your feet go, the muscles it works, and the steps. The text is in `public/how-to.js` and the diagrams are in `public/setup-diagrams.js`.
 
 ## Stretch routine
 
@@ -62,13 +64,13 @@ The timer counts from timestamps, so it stays right if the phone stalls the page
 
 ### Clips
 
-The stretch screen loops a short muted clip of each stretch, cut from a YouTube demo. The clips belong to the people who filmed them, so they aren't in this repo. `scripts/clip-sources.json` lists each one's video, channel, start, end and crop. `scripts/make-clips.ts` downloads the videos with yt-dlp and cuts the clips with ffmpeg into a folder you name:
+The stretch screen and the lift how-tos loop a short muted clip of each exercise, cut from a YouTube demo or the cable machine maker's movement library. The clips belong to the people who filmed them, so they aren't in this repo. `scripts/clip-sources.json` lists each one's YouTube video or file URL, channel, start, end and crop. `scripts/make-clips.ts` downloads them with yt-dlp or curl and cuts the clips with ffmpeg into a folder you name:
 
 ```sh
-YT_DLP=/path/to/yt-dlp node scripts/make-clips.ts /tmp/clips [stretch id ...]
+YT_DLP=/path/to/yt-dlp node scripts/make-clips.ts /tmp/clips [clip id ...]
 ```
 
-Copy the clips into `clips/` in the data folder. The server sends them only to someone logged in, at `/clips/<stretch id>.mp4`, and answers byte-range requests, which phones need to play video. A missing clip hides the video and leaves the rest of the screen as it was. Phones set to reduce motion show the clip's first frame without playing it.
+Copy the clips into `clips/` in the data folder. The server sends them only to someone logged in, at `/clips/<stretch or lift id>.mp4`, and answers byte-range requests, which phones need to play video. A missing clip hides the video and leaves the rest of the screen as it was. Phones set to reduce motion show the clip's first frame without playing it.
 
 ## Reminder
 

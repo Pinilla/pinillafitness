@@ -174,6 +174,29 @@
       </form>
     </dialog>
 
+    <dialog id="how-to-dialog" class="sheet how-to" aria-labelledby="how-to-name">
+      <form method="dialog">
+        <h2 id="how-to-name"></h2>
+        <p id="how-to-targets" class="muted note"></p>
+        <video
+          id="how-to-clip"
+          class="clip"
+          muted
+          loop
+          playsinline
+          preload="auto"
+          aria-hidden="true"
+        ></video>
+        <p id="how-to-clip-note" class="muted note center"></p>
+        <figure id="how-to-setup" class="setup">
+          <div id="how-to-diagram"></div>
+          <figcaption id="how-to-caption"></figcaption>
+        </figure>
+        <ol id="how-to-steps" class="cues"></ol>
+        <button value="close" class="primary wide">Close</button>
+      </form>
+    </dialog>
+
     <dialog id="end-dialog" class="sheet">
       <form method="dialog">
         <h2>End the routine?</h2>

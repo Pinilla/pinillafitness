@@ -1,6 +1,8 @@
 import { request } from "./api.js";
 import { longDate, shortDate, today } from "./dates.js";
 import { byId, element } from "./dom.js";
+import { findHowTo } from "./how-to.js";
+import { createHowToSheet } from "./how-to-sheet.js";
 import { findLift, formatSets, REPS_LIMITS } from "./lifts.js";
 import { createRestTimer } from "./rest-timer.js";
 import { restSecondsAfter } from "./workouts.js";
@@ -14,6 +16,7 @@ export function createWorkoutScreen({ onCheckIn, onDone, onError }) {
   let saveTimer = null;
   let saving = Promise.resolve();
   const rest = createRestTimer();
+  const howToSheet = createHowToSheet();
 
   async function open(newDate, newWorkout) {
     date = newDate;
@@ -25,7 +28,7 @@ export function createWorkoutScreen({ onCheckIn, onDone, onError }) {
     if (date !== newDate || workout !== newWorkout) {
       return;
     }
-    cards = lifts.map((plan) => liftCard(plan, recordEntry));
+    cards = lifts.map((plan) => liftCard(plan, recordEntry, howToSheet.open));
     byId("workout-lifts").replaceChildren(...cardSections(cards, newWorkout));
   }
 
@@ -116,10 +119,10 @@ function liftsPath(date, workout) {
 }
 
 function cardSections(cards, workout) {
-  const inPair = (card) => workout.pair.includes(card.id);
-  const singles = cards.filter((card) => !inPair(card)).map((card) => card.section);
-  const paired = cards.filter(inPair).map((card) => card.section);
-  return paired.length ? [...singles, pairGroup(paired)] : singles;
+  const sectionsOf = (ids) =>
+    cards.filter((card) => ids.includes(card.id)).map((card) => card.section);
+  const pair = workout.pair.length ? [pairGroup(sectionsOf(workout.pair))] : [];
+  return [...sectionsOf(workout.lifts), ...pair, ...sectionsOf(workout.finisher)];
 }
 
 function pairGroup(sections) {
@@ -139,7 +142,7 @@ function renderHeading(date, workout) {
   byId("workout-check-in").hidden = date !== today();
 }
 
-function liftCard(plan, onEntry) {
+function liftCard(plan, onEntry, onHowTo) {
   const lift = findLift(plan.id);
   const weight = weightInput(lift, plan.weight);
   const sets = plan.reps.map((count, index) => repsInput(count, placeholderFor(plan, index)));
@@ -150,7 +153,7 @@ function liftCard(plan, onEntry) {
   const card = { id: plan.id, weight, sets, hint };
   const changed = () => onEntry(card, false);
   card.section = element("section", { className: "card lift-card" }, [
-    element("h2", { textContent: lift.name }),
+    liftHeading(lift, onHowTo),
     ...notesFor(lift, plan),
     weightRow(lift, weight, changed),
     setsRow(sets),
@@ -162,6 +165,26 @@ function liftCard(plan, onEntry) {
   }
   showCardState(card);
   return card;
+}
+
+function liftHeading(lift, onHowTo) {
+  const name = element("h2", { textContent: lift.name });
+  return element(
+    "div",
+    { className: "lift-heading" },
+    findHowTo(lift.id) ? [name, howToButton(lift, onHowTo)] : [name],
+  );
+}
+
+function howToButton(lift, onHowTo) {
+  const button = element("button", {
+    type: "button",
+    className: "link how-to-button",
+    textContent: "How to",
+  });
+  button.setAttribute("aria-label", `How to do ${lift.name}`);
+  button.addEventListener("click", () => onHowTo(lift));
+  return button;
 }
 
 function listenForSet(input, onChange) {

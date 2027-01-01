@@ -485,6 +485,17 @@ a {
   content: " ✓";
   color: var(--accent);
 }
+.lift-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.how-to-button {
+  flex: none;
+  padding: 6px 0 6px 12px;
+  font-weight: 600;
+}
 .note {
   margin: 4px 0 0;
   font-size: 0.9rem;
@@ -678,6 +689,75 @@ legend {
   background: var(--bg);
 }
 
+.how-to {
+  width: min(94vw, 460px);
+  max-height: 90dvh;
+  overflow-y: auto;
+}
+.how-to h2 {
+  margin-bottom: 0;
+  font-size: 1.2rem;
+}
+.how-to .clip {
+  height: 240px;
+}
+.how-to .cues {
+  margin: 16px 0 0;
+  max-width: none;
+}
+.how-to .primary {
+  position: sticky;
+  bottom: 0;
+  box-shadow: 0 8px 0 12px var(--card);
+}
+.setup {
+  margin: 14px 0 0;
+  text-align: center;
+}
+.setup svg {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+}
+.setup figcaption {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.setup text {
+  fill: var(--muted);
+  font-size: 10px;
+}
+.setup .platform {
+  fill: color-mix(in srgb, var(--accent) 16%, var(--card));
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.setup .bench,
+.setup .hand {
+  fill: var(--bg);
+  stroke: var(--text);
+  stroke-width: 1.5;
+}
+.setup .cable-exit {
+  fill: var(--accent);
+}
+.setup .cable {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+.setup .bar,
+.setup .facing {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.setup .person,
+.setup .body {
+  fill: var(--text);
+}
 .sheet .row {
   justify-content: flex-end;
   margin-top: 12px;
