@@ -87,6 +87,13 @@ test("stretch clips are only served to someone logged in", async () => {
   assert.equal(loggedIn.headers.get("content-type"), "video/mp4");
 });
 
+test("phones don't reuse an old clip after it is replaced", async () => {
+  const sam = (await logIn("sam", "sam-password")).cookie;
+  const response = await fetch(`${BASE}/clips/straddle.mp4?v=2`, { headers: { cookie: sam } });
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("cache-control"), "private, no-cache");
+});
+
 test("a clip request for a byte range gets just those bytes, as phones need to play video", async () => {
   const sam = (await logIn("sam", "sam-password")).cookie;
   const response = await fetch(`${BASE}/clips/straddle.mp4`, {

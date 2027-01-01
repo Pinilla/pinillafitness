@@ -127,7 +127,7 @@ export const LIFTS = [
     ...ONE_LEG_CABLE,
     id: "cable-leg-curls",
     name: "Standing leg curls",
-    kit: "Ankle strap, standing, holding the bench",
+    kit: "Ankle strap, standing, holding a wall or chair",
     lowReps: 10,
     topReps: 12,
   },

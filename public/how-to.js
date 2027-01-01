@@ -32,6 +32,7 @@ const HOW_TOS = {
   },
   "cable-triceps-extensions": {
     setup: "standing-front-edge",
+    clipNote: "The clip is on a gym machine. Your cables come up behind you the same way.",
     muscles: ["back of the upper arms (triceps)"],
     steps: [
       "Stand near the front edge of the platform, or sit on the bench facing away from it, so the cables come up behind you.",
@@ -52,7 +53,6 @@ const HOW_TOS = {
   },
   "pull-ups": {
     muscles: ["upper back (lats)", "biceps"],
-    clipNote: "The clip has palms facing each other. Use whichever grip your bar has.",
     steps: [
       "Hang from the bar with straight arms and your hands a little wider than your shoulders.",
       "Pull your shoulder blades down first, then pull your elbows toward your ribs.",
@@ -102,8 +102,6 @@ const HOW_TOS = {
   },
   "cable-overhead-press": {
     setup: "standing-bar",
-    clipNote:
-      "The clip uses handles. Move the bar the same way, in front of your face and then overhead.",
     muscles: ["shoulders (deltoids)", "triceps"],
     steps: [
       "Stand in the middle of the platform, feet hip-width apart, holding the bar at your collarbones with your hands just outside your shoulders.",
@@ -125,7 +123,7 @@ const HOW_TOS = {
   "cable-hip-thrusts": {
     setup: "hip-thrust",
     clipNote:
-      "The platform in the clip is bigger than yours. Your feet go on the floor in front of it.",
+      "The clip uses a barbell. Your bar has a cable on each end, and the platform sits under your hips.",
     muscles: ["glutes", "back of the thighs (hamstrings)"],
     steps: [
       "Sit in front of the bench with your upper back against its edge and the padded bar across the crease of your hips.",
@@ -159,10 +157,10 @@ const HOW_TOS = {
     setup: "leg-curl",
     muscles: ["back of the thighs (hamstrings)"],
     steps: [
-      "Stand on the floor at one end of the platform, facing it, with the strap on one ankle.",
-      "Lean forward a little and hold the bench, or a sturdy chair, for balance.",
+      "Stand on the platform, facing one end, with the strap on one ankle and the cable from that end.",
+      "Lean forward a little and hold a wall or a sturdy chair for balance.",
       "Keep your knees side by side and pull your heel up toward your backside.",
-      "Lower slowly until your foot is almost on the floor. Do every rep on one leg, then switch.",
+      "Lower slowly until your foot is almost on the platform. Do every rep on one leg, then switch.",
     ],
   },
 };

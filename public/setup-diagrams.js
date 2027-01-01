@@ -118,17 +118,16 @@ const SETUPS = {
       label(70, 32, "ankle strap", "end"),
   },
   "leg-curl": {
-    view: { top: 27, height: 156 },
-    caption:
-      "Stand on the floor past the end of the platform, facing it. The cable comes from in front.",
+    view: { top: 48, height: 92 },
+    caption: "Stand on the platform, facing one end. The cable comes from in front of you.",
     drawing: () =>
-      `<g transform="translate(40 0)">${platform() + benchAcross()}</g>` +
-      cable(PLATFORM.left + 40, 95, 52, 102) +
-      sidewaysFoot(44, 86) +
-      sidewaysFoot(44, 104) +
-      label(44, 72, "you") +
-      label(44, 126, "ankle strap") +
-      label(140, 176, "bench to hold"),
+      platform() +
+      cable(PLATFORM.left, 95, 104, 106) +
+      sidewaysFoot(112, 84) +
+      sidewaysFoot(112, 106) +
+      `<rect class="bench" x="28" y="66" width="6" height="58" rx="2"/>` +
+      label(31, 60, "wall or chair") +
+      label(112, 138, "ankle strap"),
   },
   crunch: {
     view: { top: 12, height: 174 },

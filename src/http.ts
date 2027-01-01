@@ -104,7 +104,7 @@ async function readBody(req: IncomingMessage) {
 function fileHeaders(name: string) {
   return {
     "content-type": FILE_TYPES[extname(name)] ?? "application/octet-stream",
-    "cache-control": extname(name) === ".mp4" ? "private, max-age=604800" : "no-cache",
+    "cache-control": extname(name) === ".mp4" ? "private, no-cache" : "no-cache",
     "accept-ranges": "bytes",
     "content-security-policy": CONTENT_SECURITY_POLICY,
     "x-content-type-options": "nosniff",

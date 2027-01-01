@@ -64,7 +64,7 @@ The timer counts from timestamps, so it stays right if the phone stalls the page
 
 ### Clips
 
-The stretch screen and the lift how-tos loop a short muted clip of each exercise, cut from a YouTube demo or the cable machine maker's movement library. The clips belong to the people who filmed them, so they aren't in this repo. `scripts/clip-sources.json` lists each one's YouTube video or file URL, channel, start, end and crop. `scripts/make-clips.ts` downloads them with yt-dlp or curl and cuts the clips with ffmpeg into a folder you name:
+The stretch screen and the lift how-tos loop a short muted clip of each exercise, cut from a YouTube demo. The clips belong to the people who filmed them, so they aren't in this repo. `scripts/clip-sources.json` lists each one's YouTube video or file URL, channel, start, end and crop. `scripts/make-clips.ts` downloads them with yt-dlp or curl and cuts the clips with ffmpeg into a folder you name:
 
 ```sh
 YT_DLP=/path/to/yt-dlp node scripts/make-clips.ts /tmp/clips [clip id ...]
